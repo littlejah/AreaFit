@@ -1,0 +1,22 @@
+//
+//      AutoCAD menu file - C:\Program Files\AutoCAD 2004\Support\afit.mnu
+//
+
+***MENUGROUP=AREAFIT
+
+***POP14
+**AREA
+               [Подгонка площади]
+ID_afit1       [Экспорт и редактирование ]^C^C_genie 
+ID_afit2       [Отрисовка контура ]^C^C_genimportex 
+ID_afit5       [Запуск редактора ]^C^C(startapp "area_fit.exe") 
+ID_afit3       [Экспорт данных ]^C^C_genexport 
+ID_afit4       [Импорт данных ]^C^C_genimport 
+ID_afit6       [Таблички ]^C^C_gentable 
+
+***TOOLBARS
+
+//
+//      End of AutoCAD menu file - C:\Program Files\AutoCAD 2004\Support\afit.mnu
+//
+
