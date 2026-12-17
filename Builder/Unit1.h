@@ -13,8 +13,6 @@
 #include <ToolWin.hpp>
 #include <Graphics.hpp>
 #include <ImgList.hpp>
-#include "Word_2K_SRVR.h"
-#include <OleServer.hpp>
 #include <vector>
 extern char file_path[512];
 extern int run_with_params;
@@ -98,9 +96,6 @@ __published:	// IDE-managed Components
     TButton *Button6;
     TLabel *Label19;
     TCheckBox *CheckBox6;
-    TWordDocument *WordDocument;
-    TWordApplication *WordApplication;
-    TWordFont *WordFont;
     void __fastcall Button1Click(TObject *Sender);
     void __fastcall FormPaint(TObject *Sender);
     void __fastcall UpDown1Click(TObject *Sender, TUDBtnType Button);
@@ -200,6 +195,8 @@ public:		// User declarations
     bool delete_mode;
     bool insert_mode;
     void delete_selection();
+    double get_len(draw_point first,draw_point second);
+    double get_dirangle(draw_point first,draw_point second);
     double area_scale;
 
 };

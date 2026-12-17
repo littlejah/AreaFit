@@ -815,22 +815,4 @@ object Form1: TForm1
     Left = 232
     Top = 96
   end
-  object WordDocument: TWordDocument
-    AutoConnect = False
-    ConnectKind = ckRunningOrNew
-    Left = 384
-    Top = 40
-  end
-  object WordApplication: TWordApplication
-    AutoConnect = False
-    ConnectKind = ckRunningOrNew
-    Left = 352
-    Top = 40
-  end
-  object WordFont: TWordFont
-    AutoConnect = False
-    ConnectKind = ckRunningOrNew
-    Left = 424
-    Top = 40
-  end
 end

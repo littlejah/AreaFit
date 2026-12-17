@@ -13,7 +13,6 @@
 #include "Unit1.h"
 //---------------------------------------------------------------------------
 #pragma package(smart_init)
-#pragma link "Word_2K_SRVR"
 #pragma resource "*.dfm"
 //using namespace std;
 TForm1 *Form1;
@@ -1570,10 +1569,42 @@ Label16->Caption=bufer;
  
 }
 //---------------------------------------------------------------------------
+double TForm1::get_len(draw_point first,draw_point second)
+{
+ double distance=sqrt((first.x-second.x)*(first.x-second.x)+(first.y-second.y)*(first.y-second.y));
+ return distance;
+}
+double TForm1::get_dirangle(draw_point first,draw_point second)
+{
+ double distance=sqrt((first.x-second.x)*(first.x-second.x)+(first.y-second.y)*(first.y-second.y));
+ double dx=second.x-first.x ;
+ double dy=second.y-first.y;
 
+ double angle=acos(dx/distance);
+ //if (dx>0&&dy>0)angle=M_PI/2-angle;
+ if (dx<0&&dy>0)angle=5*M_PI/2-angle;
+ if (dx<0&&dy<0)angle=M_PI/2+angle ;
+ if (dx>0&&dy<0)angle=M_PI/2+angle ;
+ if (dx>0&&dy>0)angle=M_PI/2-angle ;
+ double grad_angle=angle*180/M_PI;
+
+ return grad_angle;
+}
+void angle2dms(double angle,char *buffer)
+{
+int d=angle;
+angle=(angle-(double)d)*60;
+int m=angle;
+angle=(angle-(double)m)*60;
+double s=angle;
+
+sprintf (buffer,"%d\xB0%d\'%.2f\"",d,m,s) ;
+
+
+}
 void __fastcall TForm1::Button6Click(TObject *Sender)
 {
-/* Variant V;
+ Variant V;
 
      V = CreateOleObject("Word.Basic");
      V.Exec(Procedure("AppShow"));
@@ -1581,43 +1612,33 @@ void __fastcall TForm1::Button6Click(TObject *Sender)
      V.Exec(Procedure("Insert") << "№ Точки \t Координата X\t Координата Y\n");
 
      char buffer[250];
+     char ab[15];
 
 
 for(int i=0;i<point_counter;i++)
 {
-sprintf(buffer,"%d \t %.2f \t %.2f\n",i+1,plan_pts[i].x,plan_pts[i].y);
+sprintf(buffer,"%d \t %.2f \t %.2f\n",i+1,plan_pts[i].y,plan_pts[i].x);
 
  V.Exec(Procedure("Insert") << buffer);
 
-} */
-OleVariant Template = EmptyParam;
-  OleVariant NewTemplate = False;
-  OleVariant ItemIndex = 1;
-try
-{try
-      {
-        WordApplication->Connect();
-      }
-    catch (Exception &exception)
-      {
-        MessageDlg("Word may not be installed", mtError, TMsgDlgButtons() << mbYes, 0);
-        Abort;
-      }
-  WordApplication->GetDefaultInterface()->Visible=True;
-  WordApplication->Documents->Add(Template, NewTemplate);
-  WordDocument->ConnectTo(WordApplication->Documents->Item(ItemIndex));
-  WordApplication->Options->CheckSpellingAsYouType = False;
-  WordApplication->Options->CheckGrammarAsYouType = False;
-  WordDocument->
 
 }
-catch(Exception &exception)
+V.Exec(Procedure("Insert") << "\n\n\n\n\n");
+V.Exec(Procedure("Insert") << "от Точки\t до Точки \t Рассояние\t Дирекционный угол\n");
+
+for(int i=0;i<point_counter-1;i++)
 {
+angle2dms(get_dirangle(plan_pts[i],plan_pts[i+1]),ab);
+sprintf(buffer,"%d \t  %d \t  %.2f \t  %s \n",i+1,i+2,get_len(plan_pts[i],plan_pts[i+1]),ab);
 
+ V.Exec(Procedure("Insert") << buffer);
+  
 
 }
+angle2dms(get_dirangle(plan_pts[point_counter-1],plan_pts[0]),ab);
+sprintf(buffer,"%d \t  %d \t  %.2f \t  %s \n",point_counter-1,1,get_len(plan_pts[point_counter-1],plan_pts[0]),ab);
 
-
+V.Exec(Procedure("Insert") << buffer);
 
 }
 //---------------------------------------------------------------------------
